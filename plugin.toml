@@ -1,0 +1,13 @@
+schema = 1
+id = "pr-viewer"
+name = "PR Viewer"
+version = "0.1.0"
+description = "CI checks, comments and review threads of the current branch's pull request, from the GitHub CLI."
+icon = "merge"
+host = "host.luau"
+window = "window.luau"
+
+[[blocks]]
+id = "pr"
+title = "PR viewer"
+icon = "merge"
