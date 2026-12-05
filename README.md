@@ -1,6 +1,6 @@
 # PR Viewer for Tern
 
-A [Tern](https://stencil.so/tern) plugin that opens the pull request of the branch you are on in a pane on the right: CI checks, the description, the conversation and the review threads, with replies and resolve from the pane.
+A minimal pull request viewer for [Tern](https://stencil.so/tern). One keystroke opens the pull request of the branch you are on in a pane on the right, and it follows your terminal as you switch branches and worktrees. No dashboards, no tabs: just the checks, the description, the conversation and the review threads, with replies and resolve in place.
 
 ![PR Viewer beside a terminal](docs/screenshot.png)
 
