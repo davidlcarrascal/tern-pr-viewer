@@ -643,6 +643,11 @@ local function comment_view(c: Comment, author: string): Node
 	return ui.col(kids)
 end
 
+-- A column with `gap` ("xs" 2px … "lg" 16px) between its children.
+local function spaced(children: { Node }, gap: string): Node
+	return ui.node("col", { gap = gap }, children)
+end
+
 local function thread_view(t: Thread, author: string): Node
 	local kids: { Node } = {}
 	if t.hunk then
@@ -665,7 +670,7 @@ local function thread_view(t: Thread, author: string): Node
 	if t.resolved_by then
 		table.insert(meta, ui.span("resolved by " .. t.resolved_by, "muted"))
 	end
-	return ui.card({ ui.span(t.path, "code"), ui.span("  " .. t.lines, "muted") }, kids, { key = t.id, meta = meta })
+	return ui.card({ ui.span(t.path, "code"), ui.span("  " .. t.lines, "muted") }, { spaced(kids, "md") }, { key = t.id, meta = meta })
 end
 
 local function check_counts(pr: Pr): { [string]: number }
@@ -773,8 +778,10 @@ local function main_view(state: State, pr: Pr): Node
 		ui.span(" −" .. pr.deletions, "del"),
 	}))
 	local kids: { Node } = {
-		with(ui.text({ ui.link("#" .. pr.number, pr.url, "num"), ui.span("  " .. pr.title, "title") }), { key = "title" }),
-		with(ui.row(meta), { key = "meta" }),
+		with(spaced({
+			with(ui.text({ ui.link("#" .. pr.number, pr.url, "num"), ui.span("  " .. pr.title, "title") }), { key = "title" }),
+			with(ui.row(meta), { key = "meta" }),
+		}, "sm"), { key = "head" }),
 		summary_view(pr),
 		with(ui.section({ ui.span("Description", "strong") }, {
 			if pr.body == "" then ui.text({ ui.span("No description provided.", "muted em") }) else ui.md(pr.body),
@@ -784,14 +791,14 @@ local function main_view(state: State, pr: Pr): Node
 		table.insert(kids, reviewers_view(pr))
 	end
 	table.insert(kids, checks_view(pr))
-	table.insert(kids, with(ui.section({ ui.span("Conversation", "strong"), ui.span("  " .. #pr.comments, "muted") }, conversation), { key = "conv", collapsible = true }))
-	table.insert(kids, with(ui.section({ ui.span("Open threads", "strong"), ui.span("  " .. #open, "muted") }, open), { key = "open", collapsible = true }))
-	table.insert(kids, with(ui.section({ ui.span("Resolved threads", "strong"), ui.span("  " .. #resolved, "muted") }, resolved), {
+	table.insert(kids, with(ui.section({ ui.span("Conversation", "strong"), ui.span("  " .. #pr.comments, "muted") }, { spaced(conversation, "lg") }), { key = "conv", collapsible = true }))
+	table.insert(kids, with(ui.section({ ui.span("Open threads", "strong"), ui.span("  " .. #open, "muted") }, { spaced(open, "md") }), { key = "open", collapsible = true }))
+	table.insert(kids, with(ui.section({ ui.span("Resolved threads", "strong"), ui.span("  " .. #resolved, "muted") }, { spaced(resolved, "md") }), {
 		key = "resolved",
 		collapsible = true,
 		collapsed = true,
 	}))
-	return ui.col(kids)
+	return spaced(kids, "lg")
 end
 
 local function dock_view(state: State): Node
